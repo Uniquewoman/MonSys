@@ -1,0 +1,13 @@
+node_modules/
+data/
+logs/
+.env
+.dev.vars
+.wrangler/
+.wrangler-dryrun/
+.claude/
+agents/
+n8n-workflows-README.txt
+MonSys Monitoring Dashboard.html
+*.bak
+deploy/DEPLOY.md

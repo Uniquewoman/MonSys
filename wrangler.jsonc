@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monsys",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+
+  // The dashboard (public/) is served straight from Cloudflare's edge; only
+  // /api/* runs the Worker, which keeps well inside the free request budget.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // Runs the check cycle every minute. Cloudflare's minimum interval is 1
+  // minute, which matches the 60-second polling MonSys is built around.
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+
+  // Serves the dashboard on your own domain. Cloudflare creates the DNS
+  // record and the TLS certificate for this hostname automatically.
+  "routes": [
+    {
+      "pattern": "monsys.auniquedeveloper.com",
+      "custom_domain": true
+    }
+  ],
+
+  "observability": {
+    "enabled": true
+  }
+
+  // Secrets are NOT stored here. Set them once with:
+  //   npx wrangler secret put SUPABASE_URL
+  //   npx wrangler secret put SUPABASE_SERVICE_KEY
+  //   npx wrangler secret put SESSION_SECRET
+  //   npx wrangler secret put SUPABASE_ANON_KEY
+  //   npx wrangler secret put KIDS_SUPABASE_ANON_KEY
+}

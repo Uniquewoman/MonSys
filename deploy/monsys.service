@@ -1,0 +1,34 @@
+[Unit]
+Description=MonSys monitoring dashboard
+Documentation=https://monsys.auniquedeveloper.com
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=monsys
+WorkingDirectory=/opt/monsys
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+# Read configuration (including the Supabase service key) from .env
+EnvironmentFile=/opt/monsys/.env
+Environment=NODE_ENV=production
+
+# Allow ICMP ping without running the whole service as root.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+
+# Hardening: the service only needs to read its own directory.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/monsys/data /opt/monsys/logs
+
+StandardOutput=append:/opt/monsys/logs/server.log
+StandardError=append:/opt/monsys/logs/server-error.log
+
+[Install]
+WantedBy=multi-user.target

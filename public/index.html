@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonSys</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="login-screen" class="login-screen hidden">
+  <div class="login-card">
+    <div class="login-brand"><i></i>MonSys</div>
+    <p class="login-tagline">Know the moment something breaks.</p>
+    <div id="login-error" class="form-error hidden"></div>
+
+    <form id="login-form">
+      <div class="field">
+        <label for="login-username">Email</label>
+        <input id="login-username" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="password-field">
+          <input id="login-password" type="password" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility(this)" aria-label="Show password" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.526 13.526 0 0 0 2 12s3 8 10 8a9.74 9.74 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+        </div>
+      </div>
+      <div class="field checkbox-field">
+        <label><input type="checkbox" id="login-remember"> Remember me for 30 days</label>
+      </div>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+      <p class="form-hint" style="text-align:right"><a href="#" onclick="openForgotPassword(event)">Forgot password?</a></p>
+    </form>
+
+    <form id="register-form" class="hidden">
+      <div class="field">
+        <label for="reg-name">Your name</label>
+        <input id="reg-name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="reg-password">Password <span class="opt">(8 characters or more)</span></label>
+        <div class="password-field">
+          <input id="reg-password" type="password" autocomplete="new-password" minlength="8" required>
+          <button type="button" class="password-toggle" onclick="togglePasswordVisibility(this)" aria-label="Show password" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.526 13.526 0 0 0 2 12s3 8 10 8a9.74 9.74 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+
+    <p class="form-hint">
+      <span id="auth-switch-text">Don't have an account?</span>
+      <a href="#" id="auth-switch" onclick="toggleAuthMode(event)">Create one</a>
+    </p>
+  </div>
+</div>
+
+<div id="app-root" class="hidden"></div>
+
+<div id="tooltip-root"></div>
+<div id="toast" class="toast"></div>
+<div id="modal-root"></div>
+<div id="agent-root"></div>
+
+<script src="app.js"></script>
+<script src="agent.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+﻿Start-Process -FilePath 'C:\nvm4w\nodejs\node.exe' -ArgumentList 'server.js' -WorkingDirectory 'C:\Users\wooow\Desktop\MonSys' -WindowStyle Hidden -RedirectStandardOutput 'C:\Users\wooow\Desktop\MonSys\logs\server.log' -RedirectStandardError 'C:\Users\wooow\Desktop\MonSys\logs\server-error.log'
