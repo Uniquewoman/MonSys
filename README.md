@@ -1,5 +1,7 @@
 # MonSys
 
+[![CI](https://github.com/Uniquewoman/MonSys/actions/workflows/ci.yml/badge.svg)](https://github.com/Uniquewoman/MonSys/actions/workflows/ci.yml)
+
 Uptime monitoring with a chat assistant built into the dashboard.
 
 Live: https://monsys.auniquedeveloper.com
@@ -114,6 +116,29 @@ files in `migrations/` in order, once, from the SQL Editor. They cover
 multi-tenancy, email verification, the assistant's usage/conversation
 tables, and login sessions.
 
+## CI/CD
+
+Two GitHub Actions workflows in `.github/workflows/`:
+
+- **CI** (`ci.yml`) runs on every push to `main` and on every pull request:
+  installs with `npm ci`, syntax-checks every JS file, runs the unit tests
+  (`npm test`, Node's built-in test runner, no extra dependencies), and builds
+  the Worker bundle with `wrangler deploy --dry-run` so a broken import fails
+  the build before anything ships.
+- **Deploy** (`deploy.yml`) runs only after CI passes on `main` (or by hand
+  from the Actions tab) and deploys the Workers build to a separate
+  `monsys-staging` Worker on workers.dev. Staging has no custom domain and no
+  cron, so it never touches the live dashboard or sends duplicate alerts.
+
+The deploy needs two repository secrets (Settings > Secrets and variables >
+Actions): `CLOUDFLARE_API_TOKEN` (a token with the "Edit Cloudflare Workers"
+template) and `CLOUDFLARE_ACCOUNT_ID`. Without them the deploy step is skipped
+with a warning instead of failing.
+
+Tests live in `test/`: the check classifier (status codes, latency
+thresholds, expected statuses), password hashing and rate limiting for the
+Node backend, and the Workers port's auth, config and helpers.
+
 ## Layout
 
 ```
@@ -122,7 +147,9 @@ src/            Node backend — api, auth, store, agent, checker, telegram, ema
 worker/         same backend, ported for Cloudflare Workers
 public/         frontend — dashboard + the chat widget
 migrations/     SQL, run by hand against Supabase
-wrangler.jsonc  Workers deploy config
+wrangler.jsonc  Workers deploy config (plus a staging env)
+test/           unit tests (node --test)
+.github/        CI and deploy workflows
 ```
 
 ## Data

@@ -28,6 +28,20 @@
 
   "observability": {
     "enabled": true
+  },
+
+  // Staging copy deployed by the CD workflow on every push to main. It lives
+  // on workers.dev with no custom domain and no cron, so it never touches the
+  // live dashboard and never runs checks or sends alerts twice.
+  "env": {
+    "staging": {
+      "name": "monsys-staging",
+      "workers_dev": true,
+      "routes": [],
+      "triggers": {
+        "crons": []
+      }
+    }
   }
 
   // Secrets are NOT stored here. Set them once with:
