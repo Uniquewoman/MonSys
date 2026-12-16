@@ -7,7 +7,9 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test",
+    "build:worker": "wrangler deploy --dry-run --outdir .wrangler-dryrun"
   },
   "dependencies": {
     "express": "^4.19.2"

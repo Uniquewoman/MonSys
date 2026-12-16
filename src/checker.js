@@ -668,4 +668,16 @@ function startChecker(store) {
   };
 }
 
-module.exports = { startChecker, runOnce, checkNode, performCheck, buildDailyReport };
+module.exports = {
+  startChecker,
+  runOnce,
+  checkNode,
+  performCheck,
+  buildDailyReport,
+  // Pure helpers, exported for the unit tests.
+  statusIsExpected,
+  classifyHttp,
+  classifyReachable,
+  readJsonPath,
+  severityForTransition
+};
